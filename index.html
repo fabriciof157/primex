@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeX</title>
+
+<style>
+:root {
+  --azul-escuro: #0a1a33;
+  --azul-medio: #123b7a;
+  --azul-claro: #1e5aa8;
+  --verde: #22c55e;
+  --branco: #ffffff;
+  --cinza: #cbd5e1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, var(--azul-escuro), #020617);
+  color: var(--branco);
+  line-height: 1.6;
+}
+
+/* ===== BANNER ===== */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  background: url("img/PrimeX.png") center/cover no-repeat;
+}
+
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10,26,51,0.9),
+    rgba(18,59,122,0.7),
+    rgba(10,26,51,0.9)
+  );
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.banner-content h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.banner-content p {
+  max-width: 600px;
+  color: var(--cinza);
+  margin-bottom: 20px;
+}
+
+.banner-content a {
+  width: fit-content;
+  padding: 14px 30px;
+  background: linear-gradient(90deg, var(--verde), #16a34a);
+  color: #020617;
+  font-weight: bold;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.banner-content a:hover {
+  transform: scale(1.05);
+}
+
+/* ===== SEÇÕES ===== */
+section {
+  max-width: 1200px;
+  margin: 70px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  color: var(--verde);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ===== SOBRE ===== */
+.sobre p {
+  text-align: center;
+  max-width: 700px;
+  margin: auto;
+  color: var(--cinza);
+}
+
+/* ===== PLANOS ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.plano {
+  background: linear-gradient(180deg, var(--azul-escuro), #020617);
+  border: 1px solid #1e3a8a;
+  padding: 30px 20px;
+  border-radius: 18px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.plano:hover {
+  transform: translateY(-8px);
+}
+
+.plano.destaque {
+  border: 2px solid var(--verde);
+  box-shadow: 0 0 25px rgba(34,197,94,0.35);
+}
+
+.plano strong {
+  display: block;
+  margin-top: 15px;
+  font-size: 1.4rem;
+  color: var(--verde);
+}
+
+.plano button {
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: none;
+  background: linear-gradient(90deg, var(--verde), #16a34a);
+  color: #020617;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ===== SCANNER ===== */
+.scanner ul {
+  list-style: none;
+  max-width: 700px;
+  margin: 20px auto;
+}
+
+.scanner li {
+  padding: 8px 0;
+  color: var(--cinza);
+}
+
+.scanner li::before {
+  content: "● ";
+  color: var(--verde);
+}
+
+/* ===== VÍDEO ===== */
+video {
+  width: 100%;
+  max-width: 800px;
+  display: block;
+  margin: 40px auto;
+  border-radius: 18px;
+  border: 2px solid #1e3a8a;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #020617;
+  text-align: center;
+  padding: 30px;
+  color: var(--cinza);
+  border-top: 1px solid #1e3a8a;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+  .banner-content h1 {
+    font-size: 2rem;
+  }
+
+  .banner {
+    height: 360px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BANNER -->
+<header class="banner">
+  <div class="banner-content">
+    <h1>PrimeX</h1>
+    <p>Sites modernos, seguros e responsivos para negócios e projetos pessoais.</p>
+    <a href="img/PrimeX.png">Ver Planos</a>
+  </div>
+</header>
+
+<!-- SOBRE -->
+<section class="sobre">
+  <h2>Sobre mim</h2>
+  <p>
+    Desenvolvedor web focado em criar sites modernos, simples e eficientes,
+    com foco em segurança, desempenho e conversão.
+  </p>
+</section>
+
+<!-- PLANOS -->
+<section class="planos" id="planos">
+  <h2>Planos</h2>
+
+  <div class="cards">
+    <div class="plano">
+      <h3>Básico</h3>
+      <p>1 página</p>
+      <p>Responsivo</p>
+      <strong>R$ 199,90</strong>
+      <button>Contratar</button>
+    </div>
+
+    <div class="plano destaque">
+      <h3>Padrão</h3>
+      <p>Até 3 páginas</p>
+      <p>Design moderno</p>
+      <strong>R$ 399,90</strong>
+      <button>Contratar</button>
+    </div>
+
+    <div class="plano">
+      <h3>Completo</h3>
+      <p>Até 5 páginas</p>
+      <p>SEO básico</p>
+      <strong>R$ 599,90</strong>
+      <button>Contratar</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCANNER -->
+<section class="scanner">
+  <h2>Scanner Gratuito</h2>
+  <ul>
+    <li>Remove arquivos temporários</li>
+    <li>Limpa cache do Windows</li>
+    <li>Flush DNS automático</li>
+    <li>Esvazia a lixeira</li>
+    <li>Verificação de sistema</li>
+    <li>Executável simples</li>
+  </ul>
+</section>
+
+<video autoplay muted loop>
+  <source src="vid.mp4" type="video/mp4">
+</video>
+
+<footer>
+  <p>📧 Fabricio Felix</p>
+  <p>📱 WhatsApp: (83) 98698-8551</p>
+</footer>
+
+</body>
+</html>
